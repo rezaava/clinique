@@ -12,14 +12,15 @@ return new class extends Migration
             $table->id();
             
             // اطلاعات هویتی کاربر
-            $table->string('first_name', 50);
-            $table->string('last_name', 50);
-            $table->string('phone', 20)->nullable()->unique();
+            $table->string('first_name', 50)->nullable();
+            $table->string('last_name', 50)->nullable();
+            $table->string('phone', 20)->unique();
+            $table->string('code', 4)->nullable()->unique();
             $table->string('email', 100)->nullable()->unique();
             $table->string('national_code', 10)->nullable()->unique();
             
             // اطلاعات ورود
-            $table->string('password');
+            $table->string('password')->nullable();
             $table->rememberToken();
             
             // اطلاعات شخصی

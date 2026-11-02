@@ -10,8 +10,16 @@ use App\Http\Controllers\API\SpecialistController;
 use Illuminate\Support\Facades\Route;
 
 // احراز هویت عمومی
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::prefix('auth')->group(function () {
+    Route::post('/send-code', [AuthController::class, 'sendCode'])->middleware('throttle:5,1');
+
+    Route::post('/verify-code', [AuthController::class, 'verifyCode'])->middleware('throttle:5,1');
+
+    Route::middleware('auth:api')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/user', [AuthController::class, 'user']);
+    });
+});
 
 // اطلاعات عمومی سایت
 Route::get('/home', [SiteController::class, 'home']);
