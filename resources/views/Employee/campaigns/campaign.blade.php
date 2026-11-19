@@ -1315,13 +1315,6 @@
 @section('js')
 <script>
     /* داده‌ها */
-const navItems=[
-  {id:'dashboard',label:'داشبورد'},{id:'patients',label:'بیماران'},
-  {id:'appointments',label:'نوبت‌ها'},{id:'calendar',label:'تقویم'},
-  {id:'tasks',label:'مرکز وظایف'},{id:'growth',label:'کمپین‌های رشد',active:true},
-  {id:'inventory',label:'انبار'},{id:'devices',label:'دستگاه‌ها'},
-  {id:'finance',label:'مالی'},{id:'reports',label:'گزارش‌ها'},{id:'settings',label:'تنظیمات'},
-];
 const stats=[
   {t:'کمپین‌های فعال',v:'۱۲',pill:'۳+ این هفته',cls:'sp-green'},
   {t:'بیماران در دسترس',v:'۴٬۸۹۱',pill:'۱۲.۴٪+ نسبت به ماه قبل',cls:'sp-green'},
@@ -1408,8 +1401,6 @@ const monthStats=[
 ];
 
 /* رندر */
-document.getElementById('nav').innerHTML='<div class="nav-label">منوی اصلی</div>'+navItems.map(i=>`<a href="#" class="nav-item ${i.active?'active':''}" ${i.active?'aria-current="page"':''}>${svg(i.id)}<span>${i.label}</span></a>`).join('');
-
 document.getElementById('statGrid').innerHTML=stats.map(s=>`
   <div class="stat-card"><div class="stat-title">${s.t}</div><div class="stat-val">${s.v}</div><span class="stat-pill ${s.cls}">${s.cls==='sp-green'?'↗ ':''}${s.pill}</span></div>`).join('');
 
