@@ -13,10 +13,10 @@ class Service extends Model
     protected $fillable = [
         'name',
         'slug',
+        'cat_id',
         'short_description',
         'seo_content',
         'article_content',
-        'price',
         'consultation_price',
         'duration_minutes',
         'is_active',
@@ -25,21 +25,18 @@ class Service extends Model
     ];
 
     protected $casts = [
-        'price' => 'integer',
         'consultation_price' => 'integer',
         'duration_minutes' => 'integer',
         'is_active' => 'boolean',
+        'deposit_percentage' => 'integer',
         'review_count' => 'integer',
     ];
-
-    // ================ Relationships ================
 
     public function faqs()
     {
         return $this->hasMany(FAQ::class);
     }
 
-    // Appointments
     public function appointments()
     {
         return $this->hasMany(Appointment::class);
@@ -67,11 +64,9 @@ class Service extends Model
 
     public function aftercares()
     {
-        return $this->hasMany(ServiceAftercare::class)
-            ->orderBy('sort_order');
+        return $this->hasMany(ServiceAftercare::class)->orderBy('sort_order');
     }
 
-    // User Services (تخصص پرسنل)
     public function userServices()
     {
         return $this->hasMany(UserService::class);
@@ -79,10 +74,10 @@ class Service extends Model
 
     public function staff()
     {
-        return $this->belongsToMany(User::class, 'user_service')->withPivot('price')->withTimestamps();
+        return $this->belongsToMany(User::class, 'user_service')
+            ->withPivot('price')
+            ->withTimestamps();
     }
-
-    // ================ Scopes ================
 
     public function scopeActive($query)
     {

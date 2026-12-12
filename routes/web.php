@@ -20,6 +20,7 @@ use App\Http\Controllers\Employee\FinancialController;
 use App\Http\Controllers\Employee\FollowupController;
 use App\Http\Controllers\Employee\PatientController;
 use App\Http\Controllers\Employee\ReportController;
+use App\Http\Controllers\Employee\ServiceController;
 use App\Http\Controllers\Employee\SettingController;
 use App\Http\Controllers\Employee\TasksController;
 use App\Http\Controllers\Employee\TreatmentController;
@@ -39,6 +40,16 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('employee')->name('employee.')->middleware('role:employee')->group(function () {
         Route::get('/', [DashboardController::class, 'dashboardIndex'])->name('dashboard.index');
+
+        // روت‌های بخش خدمات
+        Route::prefix('services')->group(function () {
+            Route::get('/', [ServiceController::class, 'index'])->name('services.index');
+            Route::get('/create', [ServiceController::class, 'create'])->name('services.create');
+            Route::post('/add', [ServiceController::class, 'store'])->name('services.store');
+            Route::get('/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
+            Route::put('/update/{id}', [ServiceController::class, 'update'])->name('services.update');
+            Route::delete('/delete/{id}', [ServiceController::class, 'destroy'])->name('services.destroy');
+        });
 
         // روت های  بخش بیماران
         Route::prefix('patients')->group(function () {
@@ -61,7 +72,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/', [ConsultationController::class, 'consultationIndex'])->name('consultation.index');
             Route::get('/{id}', [ConsultationController::class, 'consultationDetails'])->name('consultation.details');
         });
-        
+
         // روت های  بخش مرکز وظایف
         Route::prefix('task')->group(function () {
             Route::get('/', [TasksController::class, 'taskIndex'])->name('task.index');
